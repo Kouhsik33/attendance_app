@@ -1,44 +1,57 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react';
+import { View, Text, Button, StyleSheet } from 'react-native';
+import TeacherScreen from './src/components/TeacherScreen';
+import StudentScreen from './src/components/StudentScreen';
+import globalStyles from './src/styles/globalStyles';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+const App = () => {
+  const [userType, setUserType] = useState<string | null>(null);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  if (!userType) {
+    return (
+      <View style={globalStyles.container}>
+        <Text style={globalStyles.title}>Attendance System</Text>
+        <Text style={styles.subtitle}>Select your role:</Text>
+        
+        <View style={styles.buttonContainer}>
+          <View style={styles.button}>
+            <Button title="Teacher" onPress={() => setUserType('teacher')} />
+          </View>
+          <View style={styles.button}>
+            <Button title="Student" onPress={() => setUserType('student')} />
+          </View>
+        </View>
+      </View>
+    );
+  }
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View style={globalStyles.container}>
+      {userType === 'teacher' ? <TeacherScreen /> : <StudentScreen />}
+      <View style={styles.backButton}>
+        <Button title="Change Role" onPress={() => setUserType(null)} />
+      </View>
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  subtitle: {
+    fontSize: 18,
+    marginBottom: 30,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '80%',
+  },
+  button: {
+    width: '40%',
+  },
+  backButton: {
+    position: 'absolute',
+    bottom: 20,
+    alignSelf: 'center',
   },
 });
 
